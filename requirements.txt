@@ -1,0 +1,4 @@
+cryptography>=42
+pillow>=10      # wallpaper photos (JPG etc.)
+pywebview>=5    # the modern window (uses Microsoft Edge WebView2 on Windows)
+kokoro-onnx>=0.4.9   # natural offline voices (MIT library, Apache-2.0 model)

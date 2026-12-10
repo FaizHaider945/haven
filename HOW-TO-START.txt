@@ -1,0 +1,8 @@
+HAVEN - HOW TO START (Windows)
+
+1. Install Python 3.13 from python.org (tick "Add python.exe to PATH").
+2. Double-click START-HAVEN.bat in this folder.
+   The first time it sets everything up (a few minutes). After that it just opens Haven.
+3. In Haven, follow the setup screen: Get Ollama, then Download the AI model.
+
+If anything goes wrong, take a screenshot of the black window.

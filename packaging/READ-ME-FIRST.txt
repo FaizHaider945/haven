@@ -1,0 +1,63 @@
+HAVEN - BETA TEST VERSION
+Private, offline self-help companion for Windows
+
+Thank you for helping test Haven!
+
+WHAT HAVEN IS
+- A self-help companion you can chat with, plus breathing and calming exercises,
+  mood check-ins and a small library of research-based tips.
+- It runs only on this computer. Your chats are encrypted with your own passphrase
+  and are never sent anywhere. There are no accounts, ads or tracking.
+
+WHAT HAVEN IS NOT
+- Haven is NOT a therapist, doctor or emergency service, and it can make mistakes.
+- It is a beta (test) version. Please don't rely on it for anything serious.
+
+IF YOU ARE IN CRISIS, PLEASE CONTACT A PERSON NOW:
+- US & Canada: 988 Suicide & Crisis Lifeline - call or text 988
+- UK & Ireland: Samaritans - call 116 123
+- India: Tele-MANAS - call 14416
+- Anywhere else: findahelpline.com
+- In immediate danger: your local emergency number
+  (911 in the US and Canada, 999 in the UK, 112 in the EU)
+
+WHAT YOU NEED
+- Windows 10 or 11 (64-bit), at least 8 GB of RAM, about 5 GB of free disk space.
+- Internet once, for the first-time setup. After that Haven works offline.
+
+FIRST-TIME SETUP (about 10-20 minutes, mostly downloading)
+1. Windows may show "Windows protected your PC". This appears for new apps that
+   are not yet code-signed. Click "More info", then "Run anyway".
+2. Install Haven, then open it.
+3. Choose your age group and a passphrase. Write the passphrase down somewhere
+   safe: if you forget it, nobody can recover your data (not even us).
+4. Haven will ask you to set up its AI engine:
+   - Click "Get Ollama", install Ollama (free) from the page that opens, then
+     click "Check again" in Haven.
+   - Click "Download the AI model" (about 2 GB, one time) and wait for 100%.
+5. That's it. Say hi!
+
+PRIVACY NOTES
+- Your encrypted data is stored in:  %APPDATA%\Haven
+- Haven only uses the internet when YOU click: "Get Ollama", "Download the AI
+  model", or the optional "Search online" button for characters (which sends
+  only a character's name to Wikipedia, after asking you).
+
+VOICE (OPTIONAL)
+- Tap the speaker icon at the top to hear replies read aloud, and the mic icon
+  to talk instead of typing. For voices that sound like a real person (male and
+  female), go to Personalize > Voice > "Download voices" (about 115 MB, once). Both use Windows' own voices and speech recognition
+  on this computer: nothing you say is sent online or saved as audio.
+- Your spoken words appear in the message box first; nothing is sent until you
+  press Enter. If the mic doesn't work: Windows Settings > Privacy > Microphone >
+  turn on "Allow desktop apps to access your microphone".
+
+GIVING FEEDBACK
+- Please tell the person who gave you Haven what felt good, what was confusing,
+  and anything that felt wrong or unsafe. Never send your chats - just describe.
+- If Haven won't start, a file with technical details is saved to
+  %LOCALAPPDATA%\Haven\logs\crash.txt  (no chats or personal data). Send that.
+
+UNINSTALLING
+- Settings > Apps > Haven > Uninstall. You'll be asked whether to also delete
+  your private data. Ollama is a separate app; uninstall it the same way.

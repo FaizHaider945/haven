@@ -1,0 +1,20 @@
+{
+  "_note": "Edit this list for the countries your users live in, and re-check every number before each release. Last checked: November 2026.",
+  "emergency": "your local emergency number (911 in the US and Canada, 999 in the UK, 112 in the EU)",
+  "lines": [
+    {"region": "US & Canada", "name": "988 Suicide & Crisis Lifeline", "contact": "call or text 988"},
+    {"region": "UK & Ireland", "name": "Samaritans", "contact": "call 116 123"},
+    {"region": "India", "name": "Tele-MANAS", "contact": "call 14416"},
+    {"region": "Anywhere else", "name": "Find A Helpline", "contact": "findahelpline.com"}
+  ],
+  "youth": [
+    {"region": "UK", "name": "Childline (for under-19s)", "contact": "call 0800 1111, free"},
+    {"region": "US & Canada", "name": "988 (any age)", "contact": "call or text 988"},
+    {"region": "Anywhere", "name": "A parent, carer, teacher or school counselor", "contact": "tell them how you feel"}
+  ],
+  "eating": [
+    {"region": "US", "name": "National Alliance for Eating Disorders", "contact": "866-662-1235 (Mon-Fri, 9am-7pm ET)"},
+    {"region": "UK", "name": "Beat", "contact": "England 0808 801 0677, Scotland 0808 801 0432, Wales 0808 801 0433, NI 0808 801 0434 (weekdays 3-8pm)"},
+    {"region": "Anywhere else", "name": "Find A Helpline", "contact": "findahelpline.com"}
+  ]
+}

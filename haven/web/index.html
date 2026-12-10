@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Security: nothing on this page may load from or talk to the internet. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src blob:; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Haven</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+
+<div id="lock" class="lock">
+  <div class="lock-card">
+    <div class="logo">&#10047;</div>
+    <h1>Haven</h1>
+    <p class="muted">Private support that never leaves this computer.</p>
+    <p id="lock-info"></p>
+    <div id="age-box" hidden>
+      <label class="lbl">How old are you?</label>
+      <div class="row age-row">
+        <button class="btn age" data-age="under13">Under 13</button>
+        <button class="btn age" data-age="13-17">13&ndash;17</button>
+        <button class="btn age" data-age="18+">18 or over</button>
+      </div>
+      <p class="age-note">Haven is an AI self-help app. It may not be suitable for some young people.</p>
+    </div>
+    <div id="kid-box" hidden></div>
+    <input id="pw1" type="password" autocomplete="off" spellcheck="false" placeholder="Passphrase" maxlength="256">
+    <input id="pw2" type="password" autocomplete="off" spellcheck="false" placeholder="Confirm passphrase" maxlength="256" hidden>
+    <div id="pw-strength" class="strength" hidden><span></span></div>
+    <p id="lock-err" class="error"></p>
+    <button id="lock-btn" class="btn primary">Unlock</button>
+    <p class="muted lock-foot">Encrypted on this device. No account, no cloud, no tracking.</p>
+  </div>
+</div>
+
+<div id="app" class="app" hidden>
+  <nav class="sidebar" id="sidebar">
+    <div class="logo">&#10047;</div>
+  </nav>
+
+  <main>
+    <section id="view-chat" class="view active">
+      <header class="topbar">
+        <div id="top-avatar" class="avatar lg"></div>
+        <div class="who">
+          <div id="top-name" class="name">Haven</div>
+          <div class="sub"><span id="status-dot" class="dot"></span><span id="top-sub">Checking the local AI&hellip;</span></div>
+        </div>
+        <button id="btn-speak" class="icon-btn" title="Read replies aloud" aria-pressed="false"></button>
+        <button id="btn-new" class="icon-btn" title="New conversation"></button>
+        <button id="btn-character" class="icon-btn" title="Change character"></button>
+      </header>
+      <div id="banner" class="banner" hidden></div>
+      <div id="chat-wrap" class="chat-wrap wp-sage">
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <div id="chips" class="chips"></div>
+      </div>
+      <div class="composer">
+        <div class="composer-box">
+          <textarea id="input" rows="1" maxlength="4000" placeholder="Message Haven&hellip;"></textarea>
+          <button id="mic" class="mic" aria-label="Talk instead of typing" title="Talk instead of typing (offline)"></button>
+          <button id="send" class="send" aria-label="Send"></button>
+        </div>
+      </div>
+      <p class="hint">Enter to send &middot; Shift+Enter for a new line &middot; Tap the mic to talk &middot; Private &amp; offline</p>
+    </section>
+
+    <section id="view-practice" class="view">
+      <div class="page">
+        <div class="hero3d h-practice">
+          <div class="orb-scene" aria-hidden="true">
+            <div class="orb"><i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i><i class="core"></i></div>
+          </div>
+          <div class="hero-copy">
+            <h2>Practice</h2>
+            <p class="muted">Short guided exercises from CBT, ACT, DBT and mindfulness. Every practice strengthens the brain pathways for that skill. Your answers are never saved.</p>
+            <div id="practice-stats" class="stats"></div>
+          </div>
+        </div>
+        <div id="ex-grid" class="grid ex-grid"></div>
+      </div>
+    </section>
+
+    <section id="view-checkin" class="view">
+      <div class="page">
+        <div class="hero3d h-checkin">
+          <div class="orb-scene" aria-hidden="true"><div class="orb"><i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i><i class="core"></i></div></div>
+          <div class="hero-copy">
+            <h2>Check-in</h2>
+            <p class="muted">Track how you feel and what helps. Everything stays encrypted on this computer.</p>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card section">
+            <h3>How are you feeling right now?</h3>
+            <div id="scores" class="scores" style="margin-top:12px"></div>
+            <div class="scale-labels"><span>Very low</span><span>Very good</span></div>
+            <label class="lbl">Today I&hellip; (tap any that are true)</label>
+            <div id="habits" class="row"></div>
+            <label class="lbl" for="mood-note">Anything you want to note? (optional)</label>
+            <textarea id="mood-note" class="field" maxlength="2000" placeholder="What happened, what helped&hellip;"></textarea>
+            <div class="row" style="margin-top:12px"><button id="mood-save" class="btn primary">Save check-in</button></div>
+          </div>
+          <div class="card section">
+            <h3>Your private insights</h3>
+            <p class="muted" style="font-size:13px;margin:2px 0 10px">Patterns from your own entries, worked out on this computer. Patterns, not proof.</p>
+            <div id="insights" class="insights"></div>
+          </div>
+        </div>
+        <div class="section">
+          <h3>Self-checks</h3>
+          <p class="muted">Short questionnaires used by doctors worldwide. Best done every two weeks. A screening, not a diagnosis.</p>
+          <div id="q-grid" class="grid"></div>
+        </div>
+        <div class="two-col">
+          <div class="card section">
+            <h3>Mood over your last 30 check-ins</h3>
+            <svg id="chart" class="chart" viewBox="0 0 600 190" preserveAspectRatio="none"></svg>
+            <div id="insight" class="insight muted"></div>
+          </div>
+          <div class="section">
+            <h3>Recent entries</h3>
+            <div id="entries" class="entries"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-learn" class="view">
+      <div class="page">
+        <div class="hero3d h-learn">
+          <div class="orb-scene" aria-hidden="true"><div class="orb"><i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i><i class="core"></i></div></div>
+          <div class="hero-copy">
+            <h2>Learn</h2>
+            <p class="muted">How your brain works, and what the research says helps. Research summaries for self-help, not medical advice.</p>
+          </div>
+        </div>
+        <div class="tabs" id="learn-tabs">
+          <button class="tab active" data-tab="brain">Your brain explained</button>
+          <button class="tab" data-tab="library">Research library</button>
+        </div>
+        <div id="tab-brain">
+          <div id="brain-grid" class="grid wide"></div>
+        </div>
+        <div id="tab-library" hidden>
+          <div class="search"><span id="search-icon"></span><input id="lib-search" class="field" placeholder="Search: sleep, lonely, stress, breathing&hellip;" maxlength="100"></div>
+          <div id="lib-grid" class="grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-settings" class="view">
+      <div class="page">
+        <div class="hero3d h-personal">
+          <div class="orb-scene cube-scene" aria-hidden="true"><div class="cube"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></div></div>
+          <div class="hero-copy">
+            <h2>Personalize</h2>
+            <p class="muted">Make Haven yours. Everything is saved encrypted on this computer.</p>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>Companion</h3>
+          <p class="muted">Pick a character, or create your own. The character changes how Haven talks. Safety rules and crisis help never change.</p>
+          <div id="char-grid" class="grid"></div>
+        </div>
+
+        <div class="section card" id="custom-card">
+          <h3 style="margin-top:0">Create your own character</h3>
+          <p class="muted" style="margin:4px 0 0">Type a name like &ldquo;Spider-Man&rdquo; and let the AI fill in the rest, or describe them in simple words.</p>
+          <div class="custom-wrap" style="margin-top:14px">
+            <div id="custom-preview" class="avatar xl"></div>
+            <div>
+              <label class="lbl" for="custom-name" style="margin-top:0">Name</label>
+              <div class="row">
+                <input id="custom-name" class="field" style="flex:1;min-width:180px" maxlength="30" placeholder="e.g. Spider-Man, Kai, Grandma">
+                <button id="fill-ai" class="btn">&#10024; Fill in with AI</button>
+                <button id="fill-web" class="btn">Search online&hellip;</button>
+              </div>
+              <label class="lbl" for="custom-desc">What are they like?</label>
+              <textarea id="custom-desc" class="field" maxlength="400" placeholder="Funny and brave, cracks jokes but really cares&hellip;"></textarea>
+              <p id="custom-info" class="info"></p>
+              <label class="lbl">Color</label>
+              <div id="custom-colors" class="row"></div>
+              <label class="lbl">Symbol</label>
+              <div id="custom-symbols" class="row"></div>
+              <div class="row" style="margin-top:16px"><button id="custom-save" class="btn primary">Use this character</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section card" id="voice-card">
+          <h3 style="margin-top:0">Voice</h3>
+          <p class="muted">Natural male and female voices, or Windows' own voices, all running on this computer. Nothing you say or hear is sent online or saved as audio.</p>
+          <label class="toggle"><input type="checkbox" id="v-speak"> <span>Read replies aloud</span></label>
+          <div id="nv-box" class="nv-box" hidden>
+            <div class="nv-text"><b>Get natural voices</b><span>Male and female voices that sound like a real person. One download of about 115 MB, then they work offline on this PC.</span></div>
+            <button id="nv-get" class="btn primary">Download voices</button>
+            <div id="nv-progress" class="setup-progress" hidden><div class="bar"><div class="fill"></div></div><div class="setup-hint"></div></div>
+          </div>
+          <label class="lbl" for="v-voice">Voice</label>
+          <select id="v-voice" class="field"></select>
+          <label class="lbl" for="v-rate">Speed: <span id="v-rate-val">1.0</span>&times;</label>
+          <input type="range" id="v-rate" class="rating" min="0.6" max="1.6" step="0.1" value="1">
+          <div class="row" style="margin-top:12px"><button id="v-test" class="btn">Test voice</button></div>
+          <p class="info" id="v-info"></p>
+        </div>
+
+        <div class="section">
+          <h3>Chat wallpaper</h3>
+          <p class="muted">Your own picture stays on this computer.</p>
+          <div id="wall-grid" class="grid"></div>
+        </div>
+
+        <div class="section">
+          <h3>App colors</h3>
+          <p class="muted">Change the background and panels, or pick any color. Text stays readable automatically.</p>
+          <div id="theme-grid" class="grid"></div>
+        </div>
+
+        <div class="section card">
+          <h3 style="margin-top:0">Privacy &amp; data</h3>
+          <p class="muted" style="margin:6px 0 12px; line-height:1.6">
+            &bull; Your chats, journal and settings are encrypted with your passphrase on this computer.<br>
+            &bull; The AI runs on this computer. Nothing you write is sent anywhere.<br>
+            &bull; &ldquo;Search online&rdquo; sends only a character name, and only after you agree.<br>
+            &bull; No accounts, no ads, no analytics, no tracking.<br>
+            &bull; Haven locks itself after 10 minutes without activity.
+          </p>
+          <p id="teen-note" class="note warn" style="text-align:left;margin:0 0 12px" hidden>Teen mode is on: stricter safety rules, and no custom characters or online search.</p>
+          <button id="delete-all" class="btn danger">Delete all my data&hellip;</button>
+        </div>
+        <p class="muted" id="about" style="font-size:12.5px"></p>
+        <div class="section card about-card">
+          <h3 style="margin-top:0">About Haven</h3>
+          <p class="muted" id="about-version">Haven</p>
+          <p><b>Haven is an AI computer program, not a human.</b> It is a self-help companion, not therapy, a therapist or an emergency service, and it can make mistakes. It may not be suitable for some young people.</p>
+          <p class="built">Built with Llama</p>
+          <ul class="credits">
+            <li>Haven is free, open-source software under the GNU General Public License v3.0.</li>
+            <li>AI model: Llama 3.2 by Meta, run on this PC by Ollama. Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright &copy; Meta Platforms, Inc. All Rights Reserved.</li>
+            <li>Natural voices: Kokoro (Apache 2.0) through kokoro-onnx (MIT); pronunciation by espeak-ng (GPL-3.0).</li>
+            <li>Wellbeing check: WHO-5 &copy; World Health Organization, CC BY-NC-SA 3.0 IGO. PHQ-9 and GAD-7 developed by Drs. Spitzer, Williams, Kroenke and colleagues, with an educational grant from Pfizer Inc.</li>
+            <li>Window: pywebview (BSD). Encryption: cryptography (Apache 2.0 / BSD). Images: Pillow (MIT-CMU).</li>
+          </ul>
+          <p class="muted">The full licences are in the THIRD_PARTY_NOTICES file in Haven's folder.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="player" class="player" hidden>
+  <div class="player-card">
+    <div class="player-top">
+      <div><div id="pl-kind" class="pl-kind"></div><div id="pl-title" class="pl-title"></div></div>
+      <button id="pl-close" class="icon-btn" title="Close" aria-label="Close">&times;</button>
+    </div>
+    <div class="progress"><span id="pl-progress"></span></div>
+    <div id="pl-body" class="pl-body"></div>
+    <div id="pl-crisis"></div>
+    <div class="player-actions">
+      <button id="pl-back" class="btn ghost">Back</button>
+      <button id="pl-next" class="btn primary">Next</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal" class="modal" hidden><div id="modal-card" class="modal-card" role="dialog" aria-modal="true"></div></div>
+<div id="toast" class="toast" role="status"></div>
+
+<script>/*SCRIPT*/</script>
+</body>
+</html>
